@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette Extractor</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Palette Extractor</h1>
+    <p class="sub">Upload an image to extract its dominant colors. Everything runs locally in your browser.</p>
+  </header>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" hidden>
+      <span class="drop-title">Choose an image or drop it here</span>
+      <span class="drop-hint">PNG, JPG, GIF, WebP</span>
+    </label>
+
+    <div class="controls">
+      <label class="field">
+        <span>Colors</span>
+        <input type="range" id="count" min="2" max="12" value="6">
+        <output id="countOut">6</output>
+      </label>
+      <label class="field">
+        <span>Sample size</span>
+        <select id="sample">
+          <option value="64">64 px</option>
+          <option value="96" selected>96 px</option>
+          <option value="128">128 px</option>
+          <option value="192">192 px</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="preview" id="preview" hidden>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <p class="status" id="status" role="status">No image loaded.</p>
+  </section>
+
+  <section class="panel" id="resultPanel" hidden>
+    <div class="result-head">
+      <h2>Dominant colors</h2>
+      <div class="actions">
+        <button type="button" id="copyAll">Copy all hex</button>
+        <button type="button" id="downloadJson">Download JSON</button>
+        <button type="button" id="downloadCss">Download CSS</button>
+      </div>
+    </div>
+    <ul class="swatches" id="swatches"></ul>
+  </section>
+</main>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
